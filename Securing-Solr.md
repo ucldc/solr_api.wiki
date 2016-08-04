@@ -13,7 +13,7 @@ In additions to the above, we proxy access to the Solr index. We are running on 
 
 The relevant portions of the nginx.conf 👍 
 
-'''nginx
+```nginx
       map $http_upgrade $connection_upgrade {
       	default		"upgrade";
       	""			"";
@@ -47,12 +47,12 @@ The relevant portions of the nginx.conf 👍
       	}
 
       }
-'''
+```
 
 The token_auth included file controls access to index by submitting an api key by passing in a request header "X-Authentication-Token" with the user's api key.
 
 token_auth:
-'''nginx
+```nginx
 set $not_authed  1;
 if ($http_x_api_key = "user1_token") {
     set $not_authed 0;
@@ -64,5 +64,5 @@ if ($http_x_api_key = "user2_token") {
 if ($not_authed) {
     return 403;
 }
-'''
+```
 
