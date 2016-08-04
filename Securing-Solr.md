@@ -2,8 +2,11 @@
 
 ## Shutting off requestHandlers in solrconfig.xml
 
-Shutdown all request handlers that aren't readonly by adding enable="false" to the <requestHandler> tag. The "select" and "query" handlers are probably all you'll want to leave active.
-[See](https://wiki.apache.org/solr/SolrConfigXml#Enable.2Fdisable_components)
+Shutdown all request handlers that aren't readonly by adding enable="false" to the <requestHandler> tag. The "select" and "query" handlers are probably all you'll want to leave active. e.g
+```
+  <requestHandler name="/update" class="solr.UpdateRequestHandler" enable="false">
+```
+[See SolrConfigXml - enable/disable](https://wiki.apache.org/solr/SolrConfigXml#Enable.2Fdisable_components)
 
 This *should* make the index read only.
 
