@@ -28,7 +28,7 @@ The relevant portions of the nginx.conf :
         include token_auth;
       
       	location /solr/select {
-      		proxy_pass			http://docker/solr/dc-collection/select;
+      		proxy_pass			<private url to solr index>/select;
       		proxy_http_version	1.1;
       		proxy_set_header	Connection			$connection_upgrade;
       		proxy_set_header	Upgrade				$http_upgrade;
@@ -39,7 +39,7 @@ The relevant portions of the nginx.conf :
       	}
 
       	location /solr/query {
-      		proxy_pass			http://docker/solr/dc-collection/query;
+      		proxy_pass			<private url to solr index>/query;
       		proxy_http_version	1.1;
       		proxy_set_header	Connection			$connection_upgrade;
       		proxy_set_header	Upgrade				$http_upgrade;
