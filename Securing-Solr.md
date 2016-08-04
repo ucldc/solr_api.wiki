@@ -11,7 +11,7 @@ This *should* make the index read only.
 
 In additions to the above, we proxy access to the Solr index. We are running on elasticbeanstalk and the load balancer provides the ssl connection. nginx then proxies to the Solr http endpoint and adds access control by api key.
 
-The relevant portions of the nginx.conf 👍 
+The relevant portions of the nginx.conf : 
 
 ```nginx
       map $http_upgrade $connection_upgrade {
@@ -60,7 +60,8 @@ if ($http_x_api_key = "user1_token") {
 if ($http_x_api_key = "user2_token") {
     set $not_authed 0;
 }
-...
+# sections for other users
+
 if ($not_authed) {
     return 403;
 }
