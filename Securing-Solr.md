@@ -1,9 +1,9 @@
-# Securing Solr
+# Securing Solr - CDL
 
 ## Shutting off requestHandlers in solrconfig.xml
 
 Shutdown all request handlers that aren't readonly by adding enable="false" to the <requestHandler> tag. The "select" and "query" handlers are probably all you'll want to leave active. e.g
-```
+```xml
   <requestHandler name="/update" class="solr.UpdateRequestHandler" enable="false">
 ```
 [See SolrConfigXml - enable/disable](https://wiki.apache.org/solr/SolrConfigXml#Enable.2Fdisable_components)
@@ -70,3 +70,44 @@ if ($not_authed) {
 }
 ```
 
+# Securing Solr - UCSD
+
+Running solr 4 on tomcat on redhat 6.
+ 
+DAMS adds field `discover_access_group_ssim` with value `public`.
+ 
+The search handler includes a filter query for that field and value.
+ 
+```xml
+     <lst name="invariants">
+       <str name="fq">discover_access_group_ssim:public</str>
+     </lst>
+```
+ 
+The filter query is an invariant, so users can’t override it.
+ 
+Additionally, the tomcat contains a security_constraint to restrict requests from outside of the library subnets to select.
+
+```xml 
+    <filter>
+      <filter-name>Allow world solr select</filter-name>
+      <filter-class>org.apache.catalina.filters.RemoteAddrFilter</filter-class>
+    </filter>
+    <filter-mapping>
+      <filter-name>Allow world solr select</filter-name>
+      <url-pattern>/blacklight/select/*</url-pattern>
+    </filter-mapping>
+ 
+    <filter>
+      <filter-name>Allow server subnet all</filter-name>
+      <filter-class>org.apache.catalina.filters.RemoteAddrFilter</filter-class>
+      <init-param>
+        <param-name>allow</param-name>
+        <param-value>128.0.0.*|128.0.1.*</param-value><!-- example IP addresses, fill in local campus -->
+      </init-param>
+    </filter>
+    <filter-mapping>
+      <filter-name>Allow server subnet all</filter-name>
+      <url-pattern>/*</url-pattern>
+    </filter-mapping>
+```
